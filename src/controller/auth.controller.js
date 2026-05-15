@@ -1,4 +1,6 @@
+
 import User from "../models/user.model.js";
+import Blacklist from "../models/blacklist.model.js";
 import jwt from "jsonwebtoken";
 // import transporter from "../services/mail.js";
 const registerUser = async(req, res) => {
@@ -68,4 +70,16 @@ const loginUser = async(req, res) => {
         token
     })
 }
-export { registerUser, loginUser };
+const logoutUser = async(req, res) => {
+    const token = req.cookies.token || req.header("Authorization")?.replace("Bearer ", "");
+    if(!token){
+        return res.status(400).json({message:"No token provided"});
+    }
+
+    res.clearCookie("token");
+
+    await Blacklist.create({token});
+
+    res.status(200).json({message:"User logged out successfully"});
+}
+export { registerUser, loginUser, logoutUser };

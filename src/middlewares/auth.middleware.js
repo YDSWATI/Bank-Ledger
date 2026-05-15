@@ -1,10 +1,16 @@
 import User from "../models/user.model.js";
 import jwt from "jsonwebtoken";
+import Blacklist from "../models/blacklist.model.js";
 
 const authMiddleware = async(req, res, next) => {
     const token = req.cookies.token || req.header("Authorization")?.replace("Bearer ", "");
     if(!token){
         return res.status(401).json({message:"Unauthorized: No token provided"});
+    }
+
+    const isblacklisted = await Blacklist.findOne({token});
+    if(isblacklisted){
+        return res.status(401).json({message:"Unauthorized: Token is blacklisted"});
     }
 
     try{
@@ -24,6 +30,11 @@ const authSystemUserMiddleware = async(req, res, next) => {
     const token = req.cookies.token || req.header("Authorization")?.replace("Bearer ", "");
     if(!token){
         return res.status(401).json({message:"Unauthorized: No token provided"});
+    }
+
+    const isblacklisted = await Blacklist.findOne({token});
+    if(isblacklisted){
+        return res.status(401).json({message:"Unauthorized: Token is blacklisted"});
     }
 
     try{

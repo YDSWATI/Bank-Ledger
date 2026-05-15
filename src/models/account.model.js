@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { Ledger } from "./ledger.model";
+import { Ledger } from "./ledger.model.js";
 const AccountSchema = new mongoose.Schema({
     user:{
         type:mongoose.Schema.Types.ObjectId,
