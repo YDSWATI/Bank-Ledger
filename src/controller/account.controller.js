@@ -27,6 +27,20 @@ const getUserAccounts = async(req, res) => {
     res.status(200).json({
         accounts
     });
-}   
+}  
 
-export {createAccount, getUserAccounts};
+const getAccountBalance = async(req, res) => {
+    const user = req.user;
+    const account = await Account.findOne({user:user._id, status:"ACTIVE"});
+    if(!account){
+        return res.status(404).json({
+            message:"Account not found"
+        });
+    }
+    const balance = await account.getBalance();
+    res.status(200).json({
+        balance
+    });
+}
+
+export {createAccount, getUserAccounts, getAccountBalance};
