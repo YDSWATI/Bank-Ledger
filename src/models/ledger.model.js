@@ -42,6 +42,8 @@ const preventLedgerModification = function(){
     throw new Error("Ledger entries cannot be modified after creation");   
 }
 LedgerSchema.pre("findOneAndUpdate", preventLedgerModification);
+LedgerSchema.pre("findOneAndReplace", preventLedgerModification);
+LedgerSchema.pre("findOneAndDelete", preventLedgerModification);
 LedgerSchema.pre("updateOne", preventLedgerModification);
 LedgerSchema.pre("updateMany", preventLedgerModification);
 LedgerSchema.pre("update", preventLedgerModification);

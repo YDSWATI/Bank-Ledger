@@ -20,4 +20,13 @@ const createAccount = async(req, res) => {
         });
 }
 
-export {createAccount};
+const getUserAccounts = async(req, res) => {
+    const user = req.user;
+    const accounts = await Account.find({user:user._id})
+        .populate("user");
+    res.status(200).json({
+        accounts
+    });
+}   
+
+export {createAccount, getUserAccounts};
